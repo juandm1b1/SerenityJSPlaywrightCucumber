@@ -13,7 +13,7 @@ export class Actors implements Cast {
     prepare(actor: Actor): Actor {
         return actor.whoCan(
             BrowseTheWebWithPlaywright.using(this.browser, this.browserContextOptions, this.extraBrowserContextOptions),
-            CallAnApi.at(this.browserContextOptions.baseURL),
+            CallAnApi.at(this.browserContextOptions.baseURL!),
             TakeNotes.usingAnEmptyNotepad(),
         );
     }

@@ -1,30 +1,28 @@
 import { Task } from "@serenity-js/core";
 import { Click, Enter } from "@serenity-js/web";
-import { CartUI, CheckoutUI } from "../ui";
+import { CheckoutForm } from "../ui";
+import { Cart } from "../tasks";
 
-export class Cart {   
 
-    static open = () =>
-        Task.where(`#actor opens the shopping cart`,
-            Click.on(CartUI.cartLink),
-        );
+export class Checkout {
     
-    static checkout = () =>
-        Task.where(`#actor proceeds to checkout`,
-            Cart.open(),
-            Click.on(CartUI.checkoutButton),
+    static enterShippingDetails = (info: { firstName: string, lastName: string, postalCode: string }) =>
+        Task.where(`#actor enters shipping details`,
+            Enter.theValue(info.firstName).into(CheckoutForm.firstNameField),
+            Enter.theValue(info.lastName).into(CheckoutForm.lastNameField),
+            Enter.theValue(info.postalCode).into(CheckoutForm.postalCodeField),
         );
-}
 
-export class Checkout {    
+    static proceedToFinish = () =>
+        Task.where(`#actor proceeds to finish checkout`,
+            Click.on(CheckoutForm.continueButton),
+            Click.on(CheckoutForm.finishButton),
+        );
 
     static completeWith = (info: { firstName: string, lastName: string, postalCode: string }) =>
         Task.where(`#actor completes checkout`,
             Cart.checkout(),
-            Enter.theValue(info.firstName).into(CheckoutUI.firstNameField),
-            Enter.theValue(info.lastName).into(CheckoutUI.lastNameField),
-            Enter.theValue(info.postalCode).into(CheckoutUI.postalCodeField),
-            Click.on(CheckoutUI.continueButton),
-            Click.on(CheckoutUI.finishButton),
+            Checkout.enterShippingDetails(info),
+            Checkout.proceedToFinish()           
         );
 }
