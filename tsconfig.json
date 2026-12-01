@@ -16,7 +16,7 @@
 
   "include": [
     "features/**/*.ts",
-    "test/**/*.ts"
+    "screenplay/**/*.ts"
   ],
 
   "exclude": [

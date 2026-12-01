@@ -3,7 +3,7 @@ import {Actor} from '@serenity-js/core';
 import {Ensure, equals} from "@serenity-js/assertions";
 import {Navigate} from "@serenity-js/web";
 
-import { Authenticate, Inventory, Checkout } from '../../test';
+import { Authenticate, Inventory, Checkout } from '../../screenplay';
 
 Given('{actor} has logged in with credentials {string} and {string}', async (actor:Actor, username: string, password: string) => {
     await actor.attemptsTo(
