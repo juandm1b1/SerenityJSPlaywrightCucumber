@@ -3,7 +3,8 @@ import {Actor} from '@serenity-js/core';
 import {Ensure, equals} from "@serenity-js/assertions";
 import {Navigate} from "@serenity-js/web";
 
-import { Authenticate, Inventory, Checkout } from '../../screenplay';
+import { Authenticate, Inventory, Checkout, Confirmation } from '../../screenplay';
+
 
 Given('{actor} has logged in with credentials {string} and {string}', async (actor:Actor, username: string, password: string) => {
     await actor.attemptsTo(
@@ -36,7 +37,7 @@ When('{pronoun} completes checkout with:', async (actor, dataTable: DataTable) =
 Then('{pronoun} should see the confirmation {string}', async (actor:Actor, expectedMessage: string) => {
     await actor.attemptsTo(
             Ensure.that(
-                Checkout.confirmationHeading(), equals(expectedMessage)),
+                Confirmation.ofPurchase(), equals(expectedMessage))
         );
     }
 );

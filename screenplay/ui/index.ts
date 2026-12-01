@@ -1,2 +1,3 @@
 export * from './LoginForm';
-export * from './InventoryList';
+export * from './ProductCardUI';
+export * from './CheckoutForm';

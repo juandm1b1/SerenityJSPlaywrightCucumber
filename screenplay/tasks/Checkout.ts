@@ -1,63 +1,30 @@
-import {Task} from "@serenity-js/core";
-import {Click, Enter, Text, PageElement, By} from "@serenity-js/web";
+import { Task } from "@serenity-js/core";
+import { Click, Enter } from "@serenity-js/web";
+import { CartUI, CheckoutUI } from "../ui";
 
-export class Cart {    
-
-    private static cartLink = PageElement
-    .located(By.css('[data-test="shopping-cart-link"]'))
-    .describedAs('shopping cart button');
-
-    private static checkoutButton = PageElement
-        .located(By.role('button', { name: 'Checkout' }))
-        .describedAs('checkout button');
+export class Cart {   
 
     static open = () =>
         Task.where(`#actor opens the shopping cart`,
-            Click.on(Cart.cartLink),
+            Click.on(CartUI.cartLink),
         );
     
     static checkout = () =>
         Task.where(`#actor proceeds to checkout`,
             Cart.open(),
-            Click.on(Cart.checkoutButton),
+            Click.on(CartUI.checkoutButton),
         );
 }
 
-export class Checkout {
-    
-    private static firstNameField = PageElement
-    .located(By.role('textbox', { name: 'First Name' }))
-    .describedAs('first name');
-
-    private static lastNameField = PageElement
-        .located(By.role('textbox', { name: 'Last Name' }))
-        .describedAs('last name');
-
-    private static postalCodeField = PageElement
-        .located(By.css('[data-test="postalCode"]'))
-        .describedAs('postal code');
-
-    private static continueButton = PageElement
-        .located(By.role('button', { name: 'Continue' }))
-        .describedAs('continue button');
-
-    private static finishButton = PageElement
-        .located(By.role('button', { name: 'Finish' }))
-        .describedAs('finish button');
-
-    private static confirmationHeader = PageElement
-        .located(By.role('heading', { name: /Thank you for your order!/i }))
-        .describedAs('confirmation heading');
+export class Checkout {    
 
     static completeWith = (info: { firstName: string, lastName: string, postalCode: string }) =>
         Task.where(`#actor completes checkout`,
             Cart.checkout(),
-            Enter.theValue(info.firstName).into(Checkout.firstNameField),
-            Enter.theValue(info.lastName).into(Checkout.lastNameField),
-            Enter.theValue(info.postalCode).into(Checkout.postalCodeField),
-            Click.on(Checkout.continueButton),
-            Click.on(Checkout.finishButton),
+            Enter.theValue(info.firstName).into(CheckoutUI.firstNameField),
+            Enter.theValue(info.lastName).into(CheckoutUI.lastNameField),
+            Enter.theValue(info.postalCode).into(CheckoutUI.postalCodeField),
+            Click.on(CheckoutUI.continueButton),
+            Click.on(CheckoutUI.finishButton),
         );
-
-    static confirmationHeading = () => Text.of(Checkout.confirmationHeader);
 }
